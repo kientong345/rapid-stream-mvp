@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  livekit:
+    build:
+      context: ./sfu-server
+    container_name: rapid-stream-livekit
+    command: --config /livekit.yaml --node-ip redis
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+      # LIVEKIT_API_KEY: ${LIVEKIT_API_KEY}
+      # LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "50000-60000:50000-60000/udp"
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    container_name: rapid-stream-redis
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rapid-stream-backend
+    environment:
+      REDIS_URL: ${REDIS_URL}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}
+      LIVEKIT_URL: ${LIVEKIT_URL}
+      APP_PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - redis
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: rapid-stream-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
