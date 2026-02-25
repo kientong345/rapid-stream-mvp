@@ -7,6 +7,7 @@ import {
   Chat,
   ControlBar,
   RoomAudioRenderer,
+  isTrackReference,
 } from '@livekit/components-react';
 import { Track } from 'livekit-client';
 import '@livekit/components-styles';
@@ -90,7 +91,7 @@ const CustomVideoGrid: React.FC = () => {
     { onlySubscribed: false }
   );
 
-  const activeTracks = useMemo(() => tracks.slice(0, 2), [tracks]);
+  const activeTracks = useMemo(() => tracks.filter(isTrackReference).slice(0, 2), [tracks]);
 
   if (activeTracks.length === 0) {
     return (
@@ -120,7 +121,7 @@ const CustomVideoGrid: React.FC = () => {
         )}>
           {activeTracks.map((track) => (
             <div key={`${track.participant.identity}-${track.source}`} className="relative rounded-2xl overflow-hidden glass aspect-video group shadow-2xl">
-              <VideoTrack {...track} className="w-full h-full object-contain" />
+              <VideoTrack trackRef={track} className="w-full h-full object-contain" />
               <div className="absolute bottom-4 left-4">
                 <ParticipantLabel nickname={track.participant.identity} />
               </div>
@@ -138,7 +139,7 @@ const CustomVideoGrid: React.FC = () => {
       
       {/* Primary Track */}
       <div className="w-full h-full rounded-3xl overflow-hidden glass shadow-2xl">
-        <VideoTrack {...activeTracks[0]} className="w-full h-full object-contain" />
+        <VideoTrack trackRef={activeTracks[0]} className="w-full h-full object-contain" />
         <div className="absolute bottom-10 left-10">
           <ParticipantLabel nickname={activeTracks[0].participant.identity} />
         </div>
@@ -146,7 +147,7 @@ const CustomVideoGrid: React.FC = () => {
 
       {/* PiP (Secondary) Track */}
       <div className="absolute bottom-8 right-8 w-1/4 aspect-video rounded-2xl overflow-hidden glass border-2 border-white/20 shadow-2xl z-20 group">
-        <VideoTrack {...activeTracks[1]} className="w-full h-full object-cover" />
+        <VideoTrack trackRef={activeTracks[1]} className="w-full h-full object-cover" />
         <div className="absolute bottom-2 left-2 scale-75 origin-left">
           <ParticipantLabel nickname={activeTracks[1].participant.identity} />
         </div>
