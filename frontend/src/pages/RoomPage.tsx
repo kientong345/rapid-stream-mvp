@@ -39,21 +39,26 @@ const RoomPage: React.FC = () => {
       serverUrl={lk_url}
       connectOptions={{ autoSubscribe: true }}
       data-lk-theme="default"
-      className="h-screen flex flex-col bg-black text-white overflow-hidden"
+      className="h-screen max-h-screen flex flex-col bg-black text-white overflow-hidden"
     >
       <div className="flex-1 flex overflow-hidden">
         {/* Main Stream Area */}
-        <div className="flex-1 relative flex flex-col">
+        <div className="flex-1 min-w-0 relative flex flex-col">
           <RoomHeader roomCode={roomCode || ''} />
           <CustomVideoGrid />
         </div>
 
         {/* Sidebar Chat */}
-        <div className="w-80 border-l border-white/10 hidden lg:flex flex-col bg-gray-950/50 backdrop-blur-sm">
-          <div className="p-4 border-b border-white/10 flex items-center justify-between">
-            <h3 className="font-semibold">Live Chat</h3>
+        <div className="w-80 max-w-80 shrink-0 hidden lg:flex flex-col p-3">
+          <div className="flex-1 min-h-0 flex flex-col rounded-2xl border border-white/10 bg-gray-950/80 backdrop-blur-sm overflow-hidden">
+            <div className="px-4 py-3 border-b border-white/10 flex items-center gap-2 shrink-0">
+              <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+              <h3 className="font-semibold text-sm">Live Chat</h3>
+            </div>
+            <div className="flex-1 min-h-0 overflow-hidden">
+              <Chat className="h-full" />
+            </div>
           </div>
-          <Chat className="flex-1" />
         </div>
       </div>
 
