@@ -36,3 +36,161 @@ body {
 .glass {
   @apply bg-white/5 backdrop-blur-md border border-white/10;
 }
+
+/* LiveKit root container — force full viewport height */
+.lk-room-container {
+  height: 100vh !important;
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+
+/* LiveKit Chat overrides — fixed layout with scrollable messages */
+.lk-chat {
+  display: grid !important;
+  grid-template-rows: 1fr auto !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.lk-chat-header {
+  display: none !important;
+}
+
+.lk-chat-messages {
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding: 0.5rem !important;
+  list-style: none !important;
+}
+
+/* Scrollbar styling */
+.lk-chat-messages::-webkit-scrollbar {
+  width: 4px;
+}
+
+.lk-chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lk-chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+/* Chat message entry */
+.lk-chat-entry {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0.375rem 0.5rem !important;
+  border-radius: 0.5rem;
+  transition: background 0.15s;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.lk-chat-entry:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Username + timestamp row */
+.lk-chat-entry-metadata {
+  display: flex !important;
+  align-items: baseline;
+  gap: 0.375rem;
+  margin-bottom: 0.125rem;
+}
+
+.lk-participant-name {
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  color: rgb(96, 165, 250) !important;
+}
+
+.lk-chat-entry-timestamp {
+  font-size: 0.65rem !important;
+  color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Message body — wrap long text */
+.lk-chat-entry-body {
+  font-size: 0.85rem !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  white-space: pre-wrap !important;
+  max-width: 100% !important;
+  line-height: 1.4 !important;
+}
+
+.lk-chat-form {
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+}
+
+.lk-chat-form-input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0.75rem !important;
+  padding: 0.6rem 0.875rem !important;
+  color: white !important;
+  font-size: 0.875rem !important;
+  outline: none !important;
+  transition: border-color 0.2s;
+}
+
+.lk-chat-form-input:focus {
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+.lk-chat-form-input::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.lk-chat-form-button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  min-width: 2.25rem !important;
+  padding: 0 !important;
+  border-radius: 0.75rem !important;
+  background: rgb(59, 130, 246) !important;
+  color: white !important;
+  border: none !important;
+  cursor: pointer;
+  font-size: 0 !important;
+  transition: background 0.2s;
+}
+
+.lk-chat-form-button:hover {
+  background: rgb(37, 99, 235) !important;
+}
+
+/* Send arrow icon via CSS */
+.lk-chat-form-button::before {
+  content: '';
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  background: white;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='22' y1='2' x2='11' y2='13'%3E%3C/line%3E%3Cpolygon points='22 2 15 22 11 13 2 9 22 2'%3E%3C/polygon%3E%3C/svg%3E") no-repeat center / contain;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='22' y1='2' x2='11' y2='13'%3E%3C/line%3E%3Cpolygon points='22 2 15 22 11 13 2 9 22 2'%3E%3C/polygon%3E%3C/svg%3E") no-repeat center / contain;
+}
